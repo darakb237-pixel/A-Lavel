@@ -356,7 +356,7 @@ function cardHTML(h, over){
   chips.push('<span class="chip gray">' + esc(h.bath === '공용·전용' ? (state.priv ? '전용 욕실' : '공용·전용 선택') : (h.bath === '미확인' ? '욕실 미확인' : h.bath + ' 욕실')) + '</span>');
   if(e.free) chips.push('<span class="chip good">무료취소</span>');
   else if(h.freeAlt) chips.push('<span class="chip warn">환불불가</span>');
-  else chips.push('<span class="chip warn">' + esc(h.freeNote && h.freeNote.indexOf('환불불가') === 0 ? '환불불가' : '무료취소 확인 필요') + '</span>');
+  else chips.push('<span class="chip warn">' + esc(h.freeNote && h.freeNote.indexOf('환불불가') === 0 ? '환불불가' : '취소 조건 확인') + '</span>');
   if(h.age.indexOf('제한 없음') === 0) chips.push('<span class="chip good">연령 제한 없음(사이트)</span>');
   else if(h.age.indexOf('만 19세') === 0) chips.push('<span class="chip bad">만 19세 이상</span>');
   else chips.push('<span class="chip warn">' + esc(h.age.indexOf('만 18세') === 0 ? '만 18세 이상' : '연령 확인 필요') + '</span>');
