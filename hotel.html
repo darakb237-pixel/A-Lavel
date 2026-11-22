@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f2f4f8">
+<title>12월 24~26일 서울 숙소 후보</title>
+<style>
+  :root{
+    --bg:#f2f4f8; --card:#ffffff; --ink:#14202e; --sub:#5b6b7f;
+    --line:#e2e7ef; --accent:#2563eb; --accent-soft:#e8f0ff;
+    --good:#0f9d58; --good-soft:rgba(15,157,88,.12);
+    --warn:#b45309; --warn-soft:rgba(217,119,6,.14);
+    --bad:#c0392b; --bad-soft:rgba(192,57,43,.12);
+    --shadow:0 6px 18px rgba(20,32,46,.07);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d131b; --card:#151e29; --ink:#eef3f9; --sub:#9aabbd;
+      --line:#243040; --accent:#6ba0ff; --accent-soft:#1b2b45;
+      --good:#46c08a; --good-soft:rgba(70,192,138,.14);
+      --warn:#f0b45c; --warn-soft:rgba(240,180,92,.14);
+      --bad:#f08a7d; --bad-soft:rgba(240,138,125,.14);
+      --shadow:0 6px 18px rgba(0,0,0,.42);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic",sans-serif;
+    line-height:1.5; padding-bottom:34px;
+    font-size:16px;
+  }
+  a{text-decoration:none; color:inherit;}
+  header{padding:20px 18px 10px;}
+  h1{font-size:21px; margin:0 0 6px; letter-spacing:-.5px; line-height:1.3;}
+  .cond{font-size:13px; color:var(--sub); margin:0; font-weight:600;}
+  .notice{
+    margin:12px 14px 0; padding:11px 13px; border-radius:12px;
+    background:var(--accent-soft); color:var(--accent);
+    font-size:13.5px; font-weight:700; line-height:1.45;
+  }
+  /* ---- 상단 고정 컨트롤 ---- */
+  .bar{
+    position:sticky; top:0; z-index:20;
+    padding:10px 12px 8px;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .seg{display:flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:4px;}
+  .seg button{
+    flex:1; min-height:40px; border:0; border-radius:9px; background:transparent;
+    color:var(--sub); font:inherit; font-size:14px; font-weight:700; cursor:pointer;
+  }
+  .seg button[aria-pressed="true"]{background:var(--accent); color:#fff;}
+  .pills{display:flex; gap:6px; margin-top:7px; overflow-x:auto; padding-bottom:2px; scrollbar-width:none;}
+  .pills::-webkit-scrollbar{display:none;}
+  .pill{
+    flex:0 0 auto; min-height:40px; padding:0 14px; border-radius:999px;
+    border:1px solid var(--line); background:var(--card); color:var(--sub);
+    font:inherit; font-size:13.5px; font-weight:700; cursor:pointer; white-space:nowrap;
+  }
+  .pill[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink);}
+  .pill.toggle[aria-pressed="true"]{background:var(--good); border-color:var(--good); color:#fff;}
+  .count{
+    font-size:12.5px; color:var(--sub); font-weight:700;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:9px 16px 2px;
+  }
+  .reset{background:none; border:0; color:var(--accent); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; padding:6px 2px;}
+  /* ---- 카드 ---- */
+  main{padding:0 12px;}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:14px 15px 13px; margin:10px 0; box-shadow:var(--shadow);
+  }
+  .c-top{display:flex; align-items:flex-start; gap:10px;}
+  .c-name{flex:1; min-width:0; font-size:16.5px; font-weight:800; letter-spacing:-.35px; line-height:1.32;}
+  .c-name .en{display:block; font-size:11.5px; font-weight:600; color:var(--sub); margin-top:2px; letter-spacing:0;}
+  .c-price{text-align:right; flex:0 0 auto;}
+  .c-price b{display:block; font-size:18px; font-weight:900; color:var(--accent); letter-spacing:-.5px; white-space:nowrap;}
+  .c-price span{display:block; font-size:11.5px; color:var(--sub); font-weight:600; margin-top:1px; white-space:nowrap;}
+  .c-meta{font-size:13px; color:var(--sub); margin-top:8px; font-weight:600;}
+  .c-meta .star{color:var(--ink); font-weight:800;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .chip{
+    font-size:11.5px; font-weight:800; padding:4px 9px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent); white-space:nowrap;
+  }
+  .chip.gray{background:rgba(120,140,160,.16); color:var(--sub);}
+  .chip.good{background:var(--good-soft); color:var(--good);}
+  .chip.warn{background:var(--warn-soft); color:var(--warn);}
+  .chip.bad{background:var(--bad-soft); color:var(--bad);}
+  .c-age{
+    font-size:13px; margin-top:9px; padding:8px 10px; border-radius:10px;
+    background:rgba(120,140,160,.09); line-height:1.45;
+  }
+  .c-age b{font-weight:800;}
+  .c-note{font-size:12.5px; color:var(--sub); margin-top:7px; line-height:1.5;}
+  .c-actions{display:flex; gap:8px; margin-top:12px;}
+  .btn{
+    flex:1; min-height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:14px; font-weight:800; text-align:center; padding:0 8px; line-height:1.25;
+  }
+  .btn.call{background:var(--card); border:1.5px solid var(--accent); color:var(--accent);}
+  .btn.book{background:var(--accent); color:#fff;}
+  .btn.call:active,.btn.book:active{opacity:.8;}
+  .btn.off{background:rgba(120,140,160,.12); color:var(--sub); font-size:12.5px; font-weight:700;}
+  .empty{text-align:center; color:var(--sub); font-size:13.5px; padding:36px 10px;}
+  /* ---- 예산 초과 ---- */
+  details.more{margin:18px 12px 0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
+  details.more > summary{
+    list-style:none; cursor:pointer; padding:15px 15px; font-size:14px; font-weight:800;
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+  }
+  details.more > summary::-webkit-details-marker{display:none;}
+  details.more > summary .tag{font-size:11.5px; font-weight:800; color:var(--bad); background:var(--bad-soft); padding:3px 8px; border-radius:999px; white-space:nowrap;}
+  details.more[open] > summary{border-bottom:1px solid var(--line);}
+  .more-body{padding:4px 12px 6px;}
+  /* ---- 안내 ---- */
+  .foot{margin:20px 16px 0; font-size:12.5px; color:var(--sub); line-height:1.65;}
+  .foot h2{font-size:13px; color:var(--ink); margin:18px 0 6px; letter-spacing:-.2px;}
+  .foot ul{margin:6px 0 0; padding-left:17px;}
+  .foot li{margin:5px 0;}
+  .foot .tiny{font-size:11.5px; color:var(--sub); margin-top:14px; line-height:1.6;}
+  .top{display:block; text-align:center; color:var(--sub); font-size:12.5px; font-weight:700; margin:22px 0 0; padding:12px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>12월 24~26일 서울 숙소 후보</h1>
+  <p class="cond">2026년 12월 24일(목) 체크인 ~ 26일(토) 체크아웃 · 2박 · 성인 1인 · 1박 15만 원 이하</p>
+  <div class="notice">예약은 아직 하지 않았습니다. 전화로 연령 조건을 확인한 뒤 결정하세요.</div>
+</header>
+
+<div class="bar">
+  <div class="seg" role="group" aria-label="정렬">
+    <button type="button" data-sort="price" aria-pressed="true">1박 싼 순</button>
+    <button type="button" data-sort="rating" aria-pressed="false">평점 순</button>
+  </div>
+  <div class="pills" role="group" aria-label="지역">
+    <button type="button" class="pill" data-area="전체" aria-pressed="true">전체</button>
+    <button type="button" class="pill" data-area="명동" aria-pressed="false">명동</button>
+    <button type="button" class="pill" data-area="종로" aria-pressed="false">종로</button>
+    <button type="button" class="pill toggle" data-toggle="free" aria-pressed="false">무료취소만</button>
+    <button type="button" class="pill toggle" data-toggle="private" aria-pressed="false">전용욕실만</button>
+  </div>
+</div>
+
+<div class="count">
+  <span id="count">불러오는 중…</span>
+  <button type="button" class="reset" id="reset" hidden>초기화</button>
+</div>
+
+<main id="list"></main>
+
+<details class="more" id="over">
+  <summary>
+    <span>예산 초과 대안 3곳 <span class="tag">1박 15만 원 초과</span></span>
+    <span aria-hidden="true">▾</span>
+  </summary>
+  <div class="more-body" id="overlist"></div>
+</details>
+
+<section class="foot">
+  <h2>전화로 물어볼 것</h2>
+  <ul>
+    <li>체크인 시 연령 조건이 있는지, 있다면 보호자 동의서로 가능한지</li>
+    <li>동의서 양식이 있으면 어떻게 제출하는지(출력·스캔·현장 지참)</li>
+    <li>신분증(여권·학생증) 외에 필요한 서류</li>
+    <li>12/24 도착 예정 시각과 프런트 운영 시간</li>
+  </ul>
+
+  <h2>가격과 조건에 대해</h2>
+  <ul>
+    <li>모든 금액은 <b>2026년 11월 22일(일) 밤 조회</b> 부킹닷컴 기준, 성인 1인·객실 1개·세금 및 기타 요금 포함 원화 금액입니다. 크리스마스 성수기라 재고와 요금이 빠르게 움직이니 예약 직전에 다시 확인하세요.</li>
+    <li><b>무료취소</b> 칩은 표시된 요금 기준입니다. 삼청동 코리아는 122,400원이 환불불가이고, 무료취소 요금은 2박 136,000원입니다(무료취소만 켜면 이 금액으로 바뀝니다).</li>
+    <li>1996 종로인·슬로우 바이브 명동 금액은 부킹닷컴 <b>Genius 회원 10% 할인가</b>입니다. 로그인하지 않으면 각각 252,200원·300,000원이고, 그래도 1박 15만 원 이하는 넘지 않습니다.</li>
+    <li><b>전화번호</b>는 숙소 사업자 번호입니다. 1996 종로인·제이 스테이 광화문·스테이 모나·올리브 스테이는 부킹닷컴이 예약 완료 후에만 번호를 공개해 확인하지 못했습니다. 예약 링크의 ‘숙소에 문의’를 이용하세요.</li>
+    <li><b>연령 정책</b>은 부킹닷컴 페이지에 적힌 문구를 그대로 옮겼습니다. ‘전화 확인 필요’는 체크인 연령 조건을 숙소에 확인해야 한다는 뜻입니다.</li>
+    <li>잔여 객실이 1실인 곳이 여럿입니다. 전화 확인만 하고 미루면 사라질 수 있습니다.</li>
+  </ul>
+  <p class="tiny">이 페이지는 조사 결과를 보기 쉽게 정리한 것입니다. 예약·결제·숙소 연락은 하지 않았고, 이 페이지도 대신 연락하지 않습니다.</p>
+</section>
+
+<a class="top" href="#top">맨 위로 ↑</a>
+
+<script>
+/* 금액·조건은 2026-11-22 조사 결과(부킹닷컴, 세금 포함)만 사용 */
+var DATA = [
+  {
+    name:"올리브 스테이", en:"Olive Stay", area:"명동", where:"중구 · 명동에서 1.5km (역 거리 확인 못 함)",
+    p2:79200, p1:39600, free:false, freeNote:"옵션별 상이",
+    rating:3.2, reviews:14,
+    bath:"미확인", age:"연령 조항 미표기 — 전화 확인 필요",
+    phone:"", note:"평점 3.2(14개)로 낮음 · 싱글룸 · 역 거리 확인 못 함",
+    link:"https://www.booking.com/hotel/kr/olive-stay.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"삼청동 코리아 게스트하우스", en:"Samcheongdong Korea Guesthouse", area:"종로", where:"안국역 800m · 도보 10~11분",
+    p2:122400, p1:61200, free:false, freeAlt:{p2:136000,p1:68000},
+    freeNote:"12/17까지 무료취소(2박 136,000원)",
+    rating:6.8, reviews:24, clean:"6.6",
+    bath:"공용", age:"제한 없음 — 사이트에 ‘체크인 시 연령 제한 없음’ 표기",
+    phone:"010-9217-5975",
+    note:"소형 더블룸 · 요이불+싱글침대 · 잔여 1실",
+    link:"https://www.booking.com/hotel/kr/samceongdong-koria-geseuteuhauseu.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"유진 한옥 스테이", en:"Jongno Eugene Hanok Stay (유진하우스)", area:"종로", where:"한성대입구역 700m · 도보 9~10분",
+    p2:160000, p1:80000, p1p:90000, p2p:180000, free:true,
+    freeNote:"12/17까지 무료취소 · 12/15까지 결제 없음",
+    rating:7.5, reviews:127, clean:"7.6",
+    bath:"공용·전용", age:"제한 없음 — 사이트에 ‘체크인 시 연령 제한 없음’, ‘17세 이상은 성인 요금’ 표기",
+    phone:"02-741-3338",
+    note:"24시간 프런트 · 80년 된 한옥 개조 · 전용 욕실 싱글룸은 1박 90,000원(2박 180,000원)",
+    link:"https://www.booking.com/hotel/kr/hanogyujinhauseu-gimtaegilseojae.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"브라운호텔", en:"Brown Hotel", area:"종로", where:"동묘앞역 도보 100m",
+    p2:221760, p1:110880, free:true,
+    freeNote:"12/17까지 무료취소 · 선결제 없음(숙소 결제)",
+    rating:6.1, reviews:323, clean:"5.8",
+    bath:"전용", age:"‘연령 제한 없음’ 표기이나 ‘아동 투숙 불가’ 문구도 있음 — 전화 확인 필요",
+    phone:"02-2234-4552",
+    note:"더블룸 · 전용 욕실 · 잔여 1실",
+    link:"https://www.booking.com/hotel/kr/green-seoul2.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"1996 종로인", en:"1996 Jongro Inn", area:"종로", where:"종각역 450m · 도보 6분",
+    p2:226980, p1:113490, free:false,
+    freeNote:"환불불가 · 숙박일정 변경만 가능 · 온라인 결제",
+    rating:8.2, reviews:223, clean:"8.4", loc:"9.4",
+    bath:"전용", age:"만 18세 이상 표기 — 전화 확인 필요",
+    phone:"", note:"싱글룸·전용 욕실 · 잔여 1실 · Genius 회원가(미로그인 252,200원 / 126,100원)",
+    link:"https://www.booking.com/hotel/kr/1996-jongro-inn-jongrogu.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"그김가네 게스트하우스", en:"Guest House The Kims", area:"종로", where:"경복궁역 2.8km · 도보 불가",
+    p2:238000, p1:119000, free:true, freeNote:"무료취소",
+    rating:9.8, reviews:335,
+    bath:"미확인", age:"만 18세 이상 표기 — 전화 확인 필요",
+    phone:"010-9073-4457",
+    note:"소형 싱글룸 · 조식 포함 · 위치 조건 미달(도보 불가) · 잔여 1실",
+    link:"https://www.booking.com/hotel/kr/guest-house-the-kims.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"슬로우 바이브 명동", en:"Slow Vibe Myeongdong", area:"명동", where:"명동역 도보 200~300m",
+    p2:270000, p1:135000, free:true,
+    freeNote:"12/17까지 무료취소 · 12/15까지 결제 없음",
+    rating:8.6, reviews:820, clean:"8.7", loc:"9.6",
+    bath:"공용", age:"만 18세 이상 표기 — 전화 확인 필요",
+    phone:"010-2301-1378",
+    note:"싱글룸·공용 욕실 · 잔여 1실 · Genius 회원가(미로그인 300,000원 / 150,000원)",
+    link:"https://www.booking.com/hotel/kr/slow-vibe-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"247 호스텔 동대문", en:"247 Hostel Dongdaemun", area:"종로", where:"동묘앞역 도보 250m",
+    p2:282076, p1:141038, free:false,
+    freeNote:"환불불가 · 무료취소 요금은 2박 337,527원(12/19까지), 예산 초과",
+    rating:9.5, reviews:38, clean:"9.7",
+    bath:"전용", age:"만 19세 이상 + 아동 투숙 불가 표기 — 규정상 어려움, 전화 확인 필요",
+    phone:"010-2299-2740",
+    note:"이코노미 트윈(2층침대 2개)·전용 욕실 · 조식 포함(유럽식) · 트립닷컴 표기 번호는 010-4875-6695로 다름",
+    link:"https://www.booking.com/hotel/kr/247-hostel-dongdaemun.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"제이 스테이 광화문", en:"J Stay Gwanghwamun", area:"종로", where:"광화문 일대 (상세 주소 미확인)",
+    p2:264600, p1:132300, free:false, freeNote:"옵션별 상이",
+    rating:null, reviews:0,
+    bath:"미확인", age:"사이트에 연령 조항 없음 — 전화 확인 필요",
+    phone:"", note:"리뷰 없음(신규) · 스탠다드 트윈 · 욕실 형태 미표기",
+    link:"https://www.booking.com/hotel/kr/j-stay-gwanghwamun.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"스테이 모나 종로", en:"Stay MONA Jongno", area:"종로", where:"종로3가역 도보 1분",
+    p2:300000, p1:150000, free:true, freeNote:"무료취소",
+    rating:9.8, reviews:6,
+    bath:"미확인", age:"연령 조항 미표기 — 전화 확인 필요",
+    phone:"", note:"이코노미 싱글룸 · 리뷰 6개(신규) · 잔여 1실",
+    link:"https://www.booking.com/hotel/kr/stay-mona-jongno.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  }
+];
+
+var OVER = [
+  {
+    name:"이화 인 명동", en:"Ewha In Myeongdong", area:"명동", where:"명동 · 명동역 인근",
+    p2:374000, p1:187000, free:true, freeNote:"무료취소",
+    rating:7.7, reviews:337, loc:"9.4",
+    bath:"미확인", age:"연령 조항 미표기 — 전화 확인 필요",
+    phone:"",
+    note:"싱글룸 · 조식 포함",
+    link:"https://www.booking.com/hotel/kr/ewha-in-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"스테이7 명동", en:"Stay7 Myeongdong", area:"명동", where:"명동역 도보 200m",
+    p2:477750, p1:238875, free:true,
+    freeNote:"12/21까지 무료취소 · 12/19까지 결제 없음",
+    rating:6.9, reviews:201, loc:"9.3",
+    bath:"미확인", age:"만 18세 이상 표기 — 전화 확인 필요",
+    phone:"",
+    note:"조식 포함 · 체크인 15~21시 · 손해보증금 39,000원 현금 · 조사 중 26만 원대 요금이 판매 완료되어 현재 최저가가 47만 원대로 올랐습니다",
+    link:"https://www.booking.com/hotel/kr/stay7-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  },
+  {
+    name:"moa hostel", en:"moa hostel", area:"종로", where:"종로구",
+    p2:301320, p1:150660, free:false, freeNote:"옵션별 상이",
+    rating:8.5, reviews:35,
+    bath:"미확인", age:"연령 조항 미표기 — 전화 확인 필요",
+    phone:"",
+    note:"이코노미 더블룸 · 예산 660원 초과",
+    link:"https://www.booking.com/hotel/kr/moa-hostel.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+  }
+];
+
+var state = { sort:"price", area:"전체", free:false, priv:false };
+
+function won(n){ return n.toLocaleString('ko-KR') + '원'; }
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+function telHref(p){ return 'tel:' + p.replace(/[^0-9+]/g,''); }
+
+/* 현재 필터에서 실제로 보여 줄 금액과 무료취소 여부 */
+function effective(h, ignoreFree){
+  var p1 = h.p1, p2 = h.p2, pnote = '';
+  if(state.priv && h.bath === '공용·전용'){ p1 = h.p1p; p2 = h.p2p; }
+  var free = !!h.free;
+  if(state.free && !free && !ignoreFree){
+    if(h.freeAlt){ p1 = h.freeAlt.p1; p2 = h.freeAlt.p2; free = true; pnote = '무료취소 요금'; }
+    else return null;
+  }
+  return { p1:p1, p2:p2, free:free, pnote:pnote };
+}
+
+function passArea(h){ return state.area === '전체' || h.area === state.area; }
+function passPriv(h){ return !state.priv || h.bath === '전용' || h.bath === '공용·전용'; }
+
+function cardHTML(h, over){
+  var e = effective(h, !!over);
+  if(!e) return '';
+  var stars = h.rating === null || h.rating === undefined
+    ? '<span class="chip gray">리뷰 없음(신규)</span>'
+    : '<span class="star">★ ' + h.rating.toFixed(1) + '</span> (' + h.reviews + ')';
+  var chips = [];
+  chips.push('<span class="chip">' + esc(h.area) + '</span>');
+  chips.push('<span class="chip gray">' + esc(h.bath === '공용·전용' ? (state.priv ? '전용 욕실' : '공용·전용 선택') : (h.bath === '미확인' ? '욕실 미확인' : h.bath + ' 욕실')) + '</span>');
+  if(e.free) chips.push('<span class="chip good">무료취소</span>');
+  else if(h.freeAlt) chips.push('<span class="chip warn">환불불가</span>');
+  else chips.push('<span class="chip warn">' + esc(h.freeNote && h.freeNote.indexOf('환불불가') === 0 ? '환불불가' : '무료취소 확인 필요') + '</span>');
+  if(h.age.indexOf('제한 없음') === 0) chips.push('<span class="chip good">연령 제한 없음(사이트)</span>');
+  else if(h.age.indexOf('만 19세') === 0) chips.push('<span class="chip bad">만 19세 이상</span>');
+  else chips.push('<span class="chip warn">' + esc(h.age.indexOf('만 18세') === 0 ? '만 18세 이상' : '연령 확인 필요') + '</span>');
+  if(e.pnote) chips.push('<span class="chip warn">' + esc(e.pnote) + '</span>');
+
+  var priceBlock = '<div class="c-price"><b>' + won(e.p2) + '</b><span>2박 · 1박 ' + won(e.p1) + '</span></div>';
+
+  var phoneBtn = h.phone
+    ? '<a class="btn call" href="' + telHref(h.phone) + '">전화 ' + esc(h.phone) + '</a>'
+    : '<span class="btn off">전화번호 미확인 — 링크로 문의</span>';
+
+  return '<article class="card">'
+    + '<div class="c-top"><div class="c-name">' + esc(h.name) + '<span class="en">' + esc(h.en) + '</span></div>' + priceBlock + '</div>'
+    + '<div class="c-meta">' + stars + ' · ' + esc(h.where) + (h.clean ? ' · 청결 ' + esc(h.clean) : '') + '</div>'
+    + '<div class="chips">' + chips.join('') + '</div>'
+    + '<div class="c-age"><b>연령</b> · ' + esc(h.age) + '</div>'
+    + (h.note ? '<div class="c-note">' + esc(h.note) + '</div>' : '')
+    + '<div class="c-actions">' + phoneBtn
+    + '<a class="btn book" href="' + esc(h.link) + '" target="_blank" rel="noopener">' + (over ? '가격 보기' : '부킹닷컴에서 보기') + '</a></div>'
+    + '</article>';
+}
+
+function render(){
+  var list = DATA.filter(passArea).filter(passPriv).map(function(h){
+    var e = effective(h);
+    return e ? { h:h, e:e } : null;
+  }).filter(Boolean);
+
+  if(state.sort === 'price'){
+    list.sort(function(a,b){
+      if(a.e.p1 !== b.e.p1) return a.e.p1 - b.e.p1;
+      return (b.h.rating || 0) - (a.h.rating || 0);
+    });
+  } else {
+    list.sort(function(a,b){
+      var ra = a.h.rating === null ? -1 : a.h.rating, rb = b.h.rating === null ? -1 : b.h.rating;
+      if(rb !== ra) return rb - ra;
+      return (b.h.reviews || 0) - (a.h.reviews || 0);
+    });
+  }
+
+  document.getElementById('list').innerHTML = list.length
+    ? list.map(function(x){ return cardHTML(x.h, false); }).join('')
+    : '<p class="empty">조건에 맞는 숙소가 없습니다.<br>필터를 풀어 보세요.</p>';
+
+  document.getElementById('count').textContent = '예산 내 ' + list.length + '곳 표시 (전체 ' + DATA.length + '곳)';
+  document.getElementById('reset').hidden = !(state.area !== '전체' || state.free || state.priv);
+
+  document.getElementById('overlist').innerHTML = OVER.map(function(h){
+    return cardHTML(h, true);
+  }).join('');
+}
+
+document.querySelectorAll('[data-sort]').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.sort = b.getAttribute('data-sort');
+    document.querySelectorAll('[data-sort]').forEach(function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    render();
+  });
+});
+document.querySelectorAll('[data-area]').forEach(function(b){
+  b.addEventListener('click', function(){
+    state.area = b.getAttribute('data-area');
+    document.querySelectorAll('[data-area]').forEach(function(x){
+      x.setAttribute('aria-pressed', String(x === b));
+    });
+    render();
+  });
+});
+document.querySelectorAll('[data-toggle]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var k = b.getAttribute('data-toggle');
+    var on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    if(k === 'free') state.free = on; else state.priv = on;
+    render();
+  });
+});
+document.getElementById('reset').addEventListener('click', function(){
+  state = { sort:state.sort, area:'전체', free:false, priv:false };
+  document.querySelectorAll('[data-area]').forEach(function(x){
+    x.setAttribute('aria-pressed', String(x.getAttribute('data-area') === '전체'));
+  });
+  document.querySelectorAll('[data-toggle]').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+  render();
+});
+
+render();
+</script>
+</body>
+</html>
