@@ -101,7 +101,7 @@
   }
   .c-age b{font-weight:800;}
   .c-note{font-size:12.5px; color:var(--sub); margin-top:7px; line-height:1.5;}
-  .c-actions{display:flex; gap:8px; margin-top:12px;}
+  .c-actions{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;}
   .btn{
     flex:1; min-height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
     font-size:14px; font-weight:800; text-align:center; padding:0 8px; line-height:1.25;
@@ -110,6 +110,14 @@
   .btn.book{background:var(--accent); color:#fff;}
   .btn.call:active,.btn.book:active{opacity:.8;}
   .btn.off{background:rgba(120,140,160,.12); color:var(--sub); font-size:12.5px; font-weight:700;}
+  /* 추가 예약 사이트 버튼: 두 칸 전체를 쓰는 한 줄 */
+  .btn.site{
+    grid-column:1 / -1; min-height:44px;
+    background:var(--card); border:1.5px solid var(--line); color:var(--ink);
+    font-size:13.5px; font-weight:800; gap:5px;
+  }
+  .btn.site .go{font-size:11.5px; color:var(--sub); font-weight:700;}
+  .btn.site:active{opacity:.75;}
   .empty{text-align:center; color:var(--sub); font-size:13.5px; padding:36px 10px;}
   /* ---- 예산 초과 ---- */
   details.more{margin:18px 12px 0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden;}
@@ -184,6 +192,7 @@
     <li><b>전화번호</b>는 숙소 사업자 번호입니다. 1996 종로인·제이 스테이 광화문·스테이 모나·올리브 스테이는 부킹닷컴이 예약 완료 후에만 번호를 공개해 확인하지 못했습니다. 예약 링크의 ‘숙소에 문의’를 이용하세요.</li>
     <li><b>연령 정책</b>은 부킹닷컴 페이지에 적힌 문구를 그대로 옮겼습니다. ‘전화 확인 필요’는 체크인 연령 조건을 숙소에 확인해야 한다는 뜻입니다.</li>
     <li>잔여 객실이 1실인 곳이 여럿입니다. 전화 확인만 하고 미루면 사라질 수 있습니다.</li>
+    <li><b>부킹닷컴 아래 추가 버튼</b>은 그 사이트의 <b>개별 숙소 페이지</b>로 새 탭에서 열립니다(2026-12-24~26·성인 1명 조건을 주소에 넣음). 사이트마다 요금·재고·연령 표기가 다르므로 수치는 부킹닷컴 것과 다를 수 있습니다. 예: 야놀자의 삼청동 코리아 페이지에는 ‘미성년자 숙박·혼숙 불가’ 안내가 있어 부킹닷컴의 ‘연령 제한 없음’ 표기와 다르고, 트립닷컴의 종로 247 호스텔은 12/24~26 재고가 없는 상태로 표시됩니다.</li>
   </ul>
   <p class="tiny">이 페이지는 조사 결과를 보기 쉽게 정리한 것입니다. 예약·결제·숙소 연락은 하지 않았고, 이 페이지도 대신 연락하지 않습니다.</p>
 </section>
@@ -192,6 +201,10 @@
 
 <script>
 /* 금액·조건은 2026-11-22 조사 결과(부킹닷컴, 세금 포함)만 사용 */
+
+/* 추가 예약 사이트: 숙소별 개별 페이지 + 2026-12-24~26 · 성인 1명 조건 (2026-11-23 확인) */
+var AGODA_Q = '?checkIn=2026-12-24&los=2&adults=1&rooms=1';
+function agoda(slug){ return 'https://www.agoda.com/ko-kr/' + slug + '/hotel/seoul-kr.html' + AGODA_Q; }
 var DATA = [
   {
     name:"올리브 스테이", en:"Olive Stay", area:"명동", where:"중구 · 명동에서 1.5km (역 거리 확인 못 함)",
@@ -209,7 +222,8 @@ var DATA = [
     bath:"공용", age:"제한 없음 — 사이트에 ‘체크인 시 연령 제한 없음’ 표기",
     phone:"010-9217-5975",
     note:"소형 더블룸 · 요이불+싱글침대 · 잔여 1실",
-    link:"https://www.booking.com/hotel/kr/samceongdong-koria-geseuteuhauseu.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/samceongdong-koria-geseuteuhauseu.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"야놀자", url:"https://nol.yanolja.com/stay/domestic/1012413?checkIn=2026-12-24&checkOut=2026-12-26&adult=1&child=0"}
   },
   {
     name:"유진 한옥 스테이", en:"Jongno Eugene Hanok Stay (유진하우스)", area:"종로", where:"한성대입구역 700m · 도보 9~10분",
@@ -219,7 +233,8 @@ var DATA = [
     bath:"공용·전용", age:"제한 없음 — 사이트에 ‘체크인 시 연령 제한 없음’, ‘17세 이상은 성인 요금’ 표기",
     phone:"02-741-3338",
     note:"24시간 프런트 · 80년 된 한옥 개조 · 전용 욕실 싱글룸은 1박 90,000원(2박 180,000원)",
-    link:"https://www.booking.com/hotel/kr/hanogyujinhauseu-gimtaegilseojae.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/hanogyujinhauseu-gimtaegilseojae.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"아고다", url:agoda("eugene-hanok-stay")}
   },
   {
     name:"브라운호텔", en:"Brown Hotel", area:"종로", where:"동묘앞역 도보 100m",
@@ -229,7 +244,8 @@ var DATA = [
     bath:"전용", age:"‘연령 제한 없음’ 표기이나 ‘아동 투숙 불가’ 문구도 있음 — 전화 확인 필요",
     phone:"02-2234-4552",
     note:"더블룸 · 전용 욕실 · 잔여 1실",
-    link:"https://www.booking.com/hotel/kr/green-seoul2.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/green-seoul2.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"아고다", url:agoda("dongdaemun-dongmyo-station-green-park-h10587288")}
   },
   {
     name:"1996 종로인", en:"1996 Jongro Inn", area:"종로", where:"종각역 450m · 도보 6분",
@@ -238,7 +254,8 @@ var DATA = [
     rating:8.2, reviews:223, clean:"8.4", loc:"9.4",
     bath:"전용", age:"만 18세 이상 표기 — 전화 확인 필요",
     phone:"", note:"싱글룸·전용 욕실 · 잔여 1실 · Genius 회원가(미로그인 252,200원 / 126,100원)",
-    link:"https://www.booking.com/hotel/kr/1996-jongro-inn-jongrogu.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/1996-jongro-inn-jongrogu.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"아고다", url:agoda("1996-jongro-inn")}
   },
   {
     name:"그김가네 게스트하우스", en:"Guest House The Kims", area:"종로", where:"경복궁역 2.8km · 도보 불가",
@@ -257,7 +274,8 @@ var DATA = [
     bath:"공용", age:"만 18세 이상 표기 — 전화 확인 필요",
     phone:"010-2301-1378",
     note:"싱글룸·공용 욕실 · 잔여 1실 · Genius 회원가(미로그인 300,000원 / 150,000원)",
-    link:"https://www.booking.com/hotel/kr/slow-vibe-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/slow-vibe-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"아고다", url:agoda("slow-vibe-myeongdong")}
   },
   {
     name:"247 호스텔 동대문", en:"247 Hostel Dongdaemun", area:"종로", where:"동묘앞역 도보 250m",
@@ -267,7 +285,8 @@ var DATA = [
     bath:"전용", age:"만 19세 이상 + 아동 투숙 불가 표기 — 규정상 어려움, 전화 확인 필요",
     phone:"010-2299-2740",
     note:"이코노미 트윈(2층침대 2개)·전용 욕실 · 조식 포함(유럽식) · 트립닷컴 표기 번호는 010-4875-6695로 다름",
-    link:"https://www.booking.com/hotel/kr/247-hostel-dongdaemun.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/247-hostel-dongdaemun.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"트립닷컴", url:"https://kr.trip.com/hotels/seoul-hotel-detail-133534374/jongno-247-hostel/?checkIn=2026-12-24&checkOut=2026-12-26&adult=1&children=0&crn=1"}
   },
   {
     name:"제이 스테이 광화문", en:"J Stay Gwanghwamun", area:"종로", where:"광화문 일대 (상세 주소 미확인)",
@@ -295,7 +314,8 @@ var OVER = [
     bath:"미확인", age:"연령 조항 미표기 — 전화 확인 필요",
     phone:"",
     note:"싱글룸 · 조식 포함",
-    link:"https://www.booking.com/hotel/kr/ewha-in-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/ewha-in-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"아고다", url:agoda("ehwa-in-myeongdong_2")}
   },
   {
     name:"스테이7 명동", en:"Stay7 Myeongdong", area:"명동", where:"명동역 도보 200m",
@@ -305,7 +325,8 @@ var OVER = [
     bath:"미확인", age:"만 18세 이상 표기 — 전화 확인 필요",
     phone:"",
     note:"조식 포함 · 체크인 15~21시 · 손해보증금 39,000원 현금 · 조사 중 26만 원대 요금이 판매 완료되어 현재 최저가가 47만 원대로 올랐습니다",
-    link:"https://www.booking.com/hotel/kr/stay7-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/stay7-myeongdong.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"아고다", url:agoda("k-guesthouse-myeongdong-3_2")}
   },
   {
     name:"moa hostel", en:"moa hostel", area:"종로", where:"종로구",
@@ -314,7 +335,8 @@ var OVER = [
     bath:"미확인", age:"연령 조항 미표기 — 전화 확인 필요",
     phone:"",
     note:"이코노미 더블룸 · 예산 660원 초과",
-    link:"https://www.booking.com/hotel/kr/moa-hostel.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW"
+    link:"https://www.booking.com/hotel/kr/moa-hostel.ko.html?checkin=2026-12-24&checkout=2026-12-26&group_adults=1&no_rooms=1&selected_currency=KRW",
+    site:{name:"아고다", url:agoda("moa-hostel")}
   }
 ];
 
@@ -368,6 +390,11 @@ function cardHTML(h, over){
     ? '<a class="btn call" href="' + telHref(h.phone) + '">전화 ' + esc(h.phone) + '</a>'
     : '<span class="btn off">전화번호 미확인 — 링크로 문의</span>';
 
+  var siteBtn = h.site
+    ? '<a class="btn site" href="' + esc(h.site.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(h.site.name) + '에서 이 숙소 보기 (새 창)">'
+      + esc(h.site.name) + '<span class="go" aria-hidden="true">↗</span></a>'
+    : '';
+
   return '<article class="card">'
     + '<div class="c-top"><div class="c-name">' + esc(h.name) + '<span class="en">' + esc(h.en) + '</span></div>' + priceBlock + '</div>'
     + '<div class="c-meta">' + stars + ' · ' + esc(h.where) + (h.clean ? ' · 청결 ' + esc(h.clean) : '') + '</div>'
@@ -375,7 +402,8 @@ function cardHTML(h, over){
     + '<div class="c-age"><b>연령</b> · ' + esc(h.age) + '</div>'
     + (h.note ? '<div class="c-note">' + esc(h.note) + '</div>' : '')
     + '<div class="c-actions">' + phoneBtn
-    + '<a class="btn book" href="' + esc(h.link) + '" target="_blank" rel="noopener">' + (over ? '가격 보기' : '부킹닷컴에서 보기') + '</a></div>'
+    + '<a class="btn book" href="' + esc(h.link) + '" target="_blank" rel="noopener">' + (over ? '가격 보기' : '부킹닷컴에서 보기') + '</a>'
+    + siteBtn + '</div>'
     + '</article>';
 }
 
