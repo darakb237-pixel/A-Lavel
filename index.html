@@ -64,23 +64,28 @@
   .rowcard .v{font-size:13.5px;}
   ul.clean{margin:6px 0 0; padding-left:18px; font-size:13.5px;}
   ul.clean li{margin:4px 0;}
+  .src{display:inline-block; font-size:11.5px; font-weight:700; color:var(--accent); margin:6px 10px 0 0;}
   .foot{font-size:11.5px; color:var(--sub); margin:16px 4px; line-height:1.6;}
   .back{display:inline-block; background:var(--accent-soft); color:var(--accent);
     font-weight:800; font-size:13px; padding:8px 13px; border-radius:10px; margin:10px 0 4px;}
   .backtop{display:block; text-align:center; color:var(--sub); font-size:12.5px; margin:26px 0 0; padding:10px;}
 
   /* --- 뷰 전환 (스크립트 없이) --- */
-  #compare, #exam, #subject, #papers, .detail{display:none;}
-  #compare:target, #exam:target, #subject:target, #papers:target, .detail:target{display:block;}
+  #compare, #exam, #subject, #papers, #entry, #tutoring, .detail{display:none;}
+  #compare:target, #exam:target, #subject:target, #papers:target, #entry:target, #tutoring:target, .detail:target{display:block;}
   body:has(#compare:target) #schools,
   body:has(#exam:target) #schools,
   body:has(#subject:target) #schools,
   body:has(#papers:target) #schools,
+  body:has(#entry:target) #schools,
+  body:has(#tutoring:target) #schools,
   body:has(.detail:target) #schools,
   body:has(.detail:target) #compare,
   body:has(.detail:target) #exam,
   body:has(.detail:target) #subject,
-  body:has(.detail:target) #papers{display:none;}
+  body:has(.detail:target) #papers,
+  body:has(.detail:target) #entry,
+  body:has(.detail:target) #tutoring{display:none;}
   /* 학교 상세가 열리면 제목만 남김 */
   body:has(.detail:target) .tabs{display:none;}
 </style>
@@ -90,7 +95,7 @@
 
 <header>
   <h1>🎓 A레벨 학교 노트</h1>
-  <p class="lead">수학 · 생물 · 경제 / 3과목 기준 · 2026-11-20 조사</p>
+  <p class="lead">수학 · 생물 · 경제 / 3과목 기준 · 2026-12-05 확인</p>
 </header>
 
 <nav class="tabs">
@@ -99,56 +104,62 @@
   <a class="tab" href="#exam">시험 보는 곳</a>
   <a class="tab" href="#subject">과목·비용</a>
   <a class="tab" href="#papers">기출문제</a>
+  <a class="tab" href="#tutoring">개인과외</a>
 </nav>
 
 <main>
 
 <section id="schools">
   <a class="card" href="#s-highgrove">
-    <div class="top"><h2>하이그로브 에듀케이션</h2><span class="price">2년 4,120만</span></div>
+    <div class="top"><h2>하이그로브 에듀케이션</h2><span class="price">2년 4,022만</span></div>
     <p>전 과목 Edexcel IAL · 성적 최고</p>
     <div class="chips"><span class="chip good">추천</span><span class="chip">A* 50%</span></div>
   </a>
   <a class="card" href="#s-kings">
-    <div class="top"><h2>킹스 인터하이</h2><span class="price">연 1,331만</span></div>
+    <div class="top"><h2>킹스 인터하이</h2><span class="price">연 1,298만</span></div>
     <p>실시간 수업 주 6시간 · 동남아 시간표</p>
-    <div class="chips"><span class="chip">실시간 수업</span><span class="chip">보드 혼합</span></div>
+    <div class="chips"><span class="chip">실시간 수업</span><span class="chip">전 과목 Edexcel IAL</span></div>
   </a>
   <a class="card" href="#s-wolsey">
-    <div class="top"><h2>월지 홀 옥스퍼드</h2><span class="price">2년 813만</span></div>
+    <div class="top"><h2>월지 홀 옥스퍼드</h2><span class="price">2년 845만</span></div>
     <p>자습 + 1:1 튜터 첨삭 · 가장 저렴</p>
     <div class="chips"><span class="chip good">가장 저렴</span><span class="chip gray">라이브 없음</span></div>
   </a>
   <a class="card" href="#s-minerva">
-    <div class="top"><h2>미네르바 버추얼</h2><span class="price">연 1,640만</span></div>
+    <div class="top"><h2>미네르바 버추얼</h2><span class="price">연 1,603만</span></div>
     <p>플립러닝 · 반 22명 이하 · 영국 시간</p>
-    <div class="chips"><span class="chip warn">원격감독 가능 주장</span></div>
+    <div class="chips"><span class="chip warn">한국은 원격감독 불가</span></div>
   </a>
   <a class="card" href="#s-chs">
-    <div class="top"><h2>캠브리지 홈스쿨</h2><span class="price">연 1,922만</span></div>
+    <div class="top"><h2>캠브리지 홈스쿨</h2><span class="price">연 1,874만</span></div>
     <p>CAIE 전용 · 과학 실기는 센터 필요</p>
     <div class="chips"><span class="chip gray">1월 시험 없음</span></div>
   </a>
   <a class="card" href="#s-nec">
-    <div class="top"><h2>NEC</h2><span class="price">2년 386만</span></div>
+    <div class="top"><h2>NEC</h2><span class="price">2년 337만</span></div>
     <p>단과 자습형 · 1:1 튜터 24개월</p>
     <div class="chips"><span class="chip good">가장 경제적</span></div>
   </a>
   <p class="note">학교를 누르면 학비·시간표·시험·입학 조건이 펼쳐집니다.</p>
+  <a class="card" href="#entry" style="background:var(--accent-soft);border-color:transparent">
+    <div class="top"><h2>📋 입학 요건 표</h2><span class="price">보기</span></div>
+    <p>6곳의 최소 등급·수학·영어·보드·원격감독·학비를 2026-12-05 공식 페이지로 다시 확인했습니다.</p>
+  </a>
 </section>
 
 <section id="compare">
   <div class="sectionTitle">한눈에 비교</div>
   <table>
     <tr><th>학교</th><th>2년 학비</th><th>수업</th><th>시험</th></tr>
-    <tr><td>NEC</td><td>386만</td><td>자습·튜터</td><td>Edexcel</td></tr>
-    <tr><td>월지 홀</td><td>813만</td><td>자습·첨삭</td><td>CAIE</td></tr>
-    <tr><td>킹스 인터하이</td><td>2,660만</td><td>주 6시간</td><td>CAIE+Edexcel</td></tr>
-    <tr><td>미네르바</td><td>3,280만</td><td>하루 2~3회</td><td>Edexcel 등</td></tr>
-    <tr><td>캠브리지 홈스쿨</td><td>3,840만</td><td>영국 낮</td><td>CAIE만</td></tr>
-    <tr><td>하이그로브</td><td>4,120만</td><td>주 2회 45분</td><td>Edexcel</td></tr>
+    <tr><td>NEC</td><td>337만</td><td>자습·튜터</td><td>Edexcel IAL</td></tr>
+    <tr><td>월지 홀</td><td>845만</td><td>자습·첨삭</td><td>CAIE + 생물 IAL</td></tr>
+    <tr><td>킹스 인터하이</td><td>2,596만</td><td>주 6시간</td><td>Edexcel IAL</td></tr>
+    <tr><td>미네르바</td><td>3,206만</td><td>하루 2~3회</td><td>Edexcel IAL</td></tr>
+    <tr><td>캠브리지 홈스쿨</td><td>3,748만</td><td>영국 낮</td><td>CAIE만</td></tr>
+    <tr><td>하이그로브</td><td>4,022만</td><td>주 2회 45분</td><td>Edexcel IAL</td></tr>
   </table>
-  <p class="note">응시료는 학비에 포함되지 않습니다. 국내 기준 3과목 18유닛 약 302만 원(KII 요율)이 따로 붙습니다.</p>
+  <p class="note">응시료는 학비에 포함되지 않습니다. 국내 기준 3과목 18유닛 약 302만 원(KII 요율)이 따로 붙습니다. 1£≈1,711원(2026-12-05).</p>
+  <a class="back" href="#entry">📋 입학 요건 표 보기</a>
   <a class="backtop" href="#top">목록으로 돌아가기</a>
 </section>
 
@@ -170,27 +181,27 @@
   <div class="sectionTitle">수학·생물·경제 3과목 기준</div>
   <div class="rowcard">
     <div class="k">하이그로브</div>
-    <div class="v">3과목 모두 개설 · 2년 약 4,420만 원(응시료 302만 포함) · IELTS 6.5</div>
+    <div class="v">3과목 모두 개설 · 2년 약 4,324만 원(응시료 302만 포함) · IELTS 6.5 권장</div>
   </div>
   <div class="rowcard">
     <div class="k">킹스 인터하이</div>
-    <div class="v">3과목 모두 개설 · 2년 약 2,960만 원 · 공식 성적 커트라인 없음</div>
+    <div class="v">3과목 모두 개설 · 2년 약 2,900만 원 · 공식 성적 커트라인 없음</div>
   </div>
   <div class="rowcard">
     <div class="k">월지 홀 옥스퍼드</div>
-    <div class="v">3과목 모두 개설 · 2년 약 1,115만 원 · 성적 커트라인 없음</div>
+    <div class="v">3과목 모두 개설 · 2년 약 1,147만 원 · 수학은 7등급(A) 요구</div>
   </div>
   <div class="rowcard">
     <div class="k">미네르바 버추얼</div>
-    <div class="v">3과목 모두 개설 · 2년 약 3,580만 원 · IGCSE 5과목 5등급, 수학 7등급</div>
+    <div class="v">3과목 모두 개설 · 2년 약 3,508만 원 · IGCSE 5과목 5등급, 수학 7등급</div>
   </div>
   <div class="rowcard">
     <div class="k">캠브리지 홈스쿨</div>
-    <div class="v">3과목 모두 개설 · 2년 약 3,840만 원 + 생물 실기 응시비 · 과목별 IGCSE 7등급</div>
+    <div class="v">3과목 모두 개설 · 2년 약 3,748만 원 · 과목별 IGCSE 7등급</div>
   </div>
   <div class="rowcard" style="border-color:var(--warn)">
-    <div class="k" style="color:var(--warn)">NEC · 경제 미개설</div>
-    <div class="v">수학·물리·화학·생물만 있어 경제가 없습니다. 셋 중 둘만 되면 2년 약 650만 원으로 가장 저렴합니다.</div>
+    <div class="k" style="color:var(--warn)">NEC · 경제는 다른 사양</div>
+    <div class="v">국제 A레벨(IAL)은 수학·생물·화학·물리 4과목이고, 경제는 영국 사양(9EC0)입니다. 셋 다 IAL로 맞추려면 경제는 다른 곳이어야 합니다.</div>
   </div>
   <p class="note">응시료는 국내 센터 기준 3과목 18유닛 약 302만 원(KII 요율)을 더한 값입니다. 영국·독일 응시는 체류비가 따로 붙습니다.</p>
   <a class="backtop" href="#top">목록으로 돌아가기</a>
@@ -236,20 +247,223 @@
   <a class="backtop" href="#top">목록으로 돌아가기</a>
 </section>
 
+<section id="entry">
+  <a class="back" href="#top">← 목록</a>
+  <div class="sectionTitle">입학 요건 · 2026-12-05 공식 페이지 확인</div>
+
+  <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
+    <div class="k">읽는 법</div>
+    <div class="v">2027년 9월 입학 기준으로 각 학교 홈페이지를 직접 확인했습니다. 학비는 아직 2027/28 요금표가 없어 <b>2026/27 공식 요금</b>입니다. 등급은 영국 9~1이며 9=A*, 8=A*, 7=A, 6=B, 5=C(상위), 4=C입니다.</div>
+  </div>
+
+  <table>
+    <tr><th>학교</th><th>최소 IGCSE 등급</th><th>수학</th></tr>
+    <tr><td>월지 홀</td><td>영어·수학 4 이상 + 과목별</td><td>A레벨 수학 7</td></tr>
+    <tr><td>킹스</td><td>공식 커트라인 없음</td><td>요건 없음</td></tr>
+    <tr><td>미네르바</td><td>5과목 5 + 과목별 6</td><td>수학·물리 7</td></tr>
+    <tr><td>캠브리지 홈스쿨</td><td>과목별 7</td><td>7</td></tr>
+    <tr><td>하이그로브</td><td>입학시험 또는 7~9</td><td>7 또는 시험</td></tr>
+    <tr><td>NEC</td><td>공식 요건 없음</td><td>권장만</td></tr>
+  </table>
+
+  <div class="rowcard">
+    <div class="k">월지 홀 옥스퍼드</div>
+    <div class="v">
+      <b>등급</b> · 전 과목 공통 영어 4 + 수학 4, 과목별로 더 요구<br>
+      <b>수학</b> · A레벨 수학은 GCSE 수학 7(A), 생물은 수학 6(B)<br>
+      <b>영어</b> · GCSE 영어 4 (IELTS 요구 없음)<br>
+      <b>시험·인터뷰</b> · 없음<br>
+      <b>보드</b> · 수학·경제 Cambridge(9709·9708), 생물 Edexcel IAL<br>
+      <b>AS 분할</b> · 가능 (두 번에 나눠 응시)<br>
+      <b>원격감독</b> · 생물(IAL 과학)만 가능, 수학·경제는 센터<br>
+      <b>학비</b> · 과목당 2년 £1,645(3과목) → £4,935 + 등록 £95
+    </div>
+    <a class="src" href="https://wolseyhalloxford.org.uk/our-courses/a-level/course-information">등급표</a>
+    <a class="src" href="https://wolseyhalloxford.org.uk/our-courses/a-level/a-level-courses/maths">수학</a>
+    <a class="src" href="https://cdn.wolseyhalloxford.org.uk/media/5lfnwyrb/secondary-fees-1-apr-2026-updated.pdf">요금표</a>
+  </div>
+
+  <div class="rowcard">
+    <div class="k">킹스 인터하이</div>
+    <div class="v">
+      <b>등급</b> · 공식 커트라인 없음(4과목 선택 시에만 7 권장)<br>
+      <b>수학</b> · 공식 요건 없음<br>
+      <b>영어</b> · 공식 요건 없음<br>
+      <b>시험·인터뷰</b> · 없음<br>
+      <b>보드</b> · 세 과목 모두 Edexcel IAL (XMA01·XEC11·YBI11)<br>
+      <b>AS 분할</b> · 가능 (AS 1년 + A레벨 1년)<br>
+      <b>원격감독</b> · Edexcel 과목 자택 응시 지원. 한국 제공 여부는 피어슨 미확정<br>
+      <b>학비</b> · 연 £7,585(3과목) + 등록 £100 + 예치 £1,000
+    </div>
+    <a class="src" href="https://kingsinterhigh.co.uk/fees/">학비</a>
+    <a class="src" href="https://kingsinterhigh.co.uk/online-a-levels/maths/">수학</a>
+    <a class="src" href="https://kingsinterhigh.co.uk/our-school/exams/">시험</a>
+  </div>
+
+  <div class="rowcard">
+    <div class="k">미네르바 버추얼</div>
+    <div class="v">
+      <b>등급</b> · 5과목 5 이상 + 영어·수학 통과<br>
+      <b>수학</b> · A레벨 수학·물리는 GCSE 7 이상, 나머지 과목은 6 이상<br>
+      <b>영어</b> · GCSE 영어 통과 (IELTS 문구 없음)<br>
+      <b>예외</b> · 6 미만도 개별 사정으로 검토<br>
+      <b>시험·인터뷰</b> · 없음(성적표 요청)<br>
+      <b>보드</b> · 세 과목 모두 Edexcel IAL (YMA01·YBI11·YEC11)<br>
+      <b>원격감독</b> · 불가 — 한국 거주자는 피어슨 RIS 이용 불가(학교 회신)<br>
+      <b>학비</b> · 연 £9,365(2026/27), 해외는 연납만
+    </div>
+    <a class="src" href="https://www.minervavirtual.com/curriculum/online-sixth-form">입학 요건</a>
+    <a class="src" href="https://www.minervavirtual.com/subject-list/sixth-form">과목·보드</a>
+    <a class="src" href="https://www.minervavirtual.com/fees">학비</a>
+  </div>
+
+  <div class="rowcard">
+    <div class="k">캠브리지 홈스쿨 온라인</div>
+    <div class="v">
+      <b>등급</b> · 응시 과목 (I)GCSE 7(A) 이상이 기준, 과목별 예외 있음<br>
+      <b>수학</b> · 수학 7<br>
+      <b>영어</b> · 별도 시험 없음<br>
+      <b>절차</b> · 등록비 £200 + 자기소개서 + 성적표 → 온라인 인터뷰<br>
+      <b>보드</b> · CAIE (9709·9700·9708)<br>
+      <b>AS 분할</b> · 없음 (2년 뒤 5·6월 일괄)<br>
+      <b>원격감독</b> · 없음 (학부모가 센터 직접 등록)<br>
+      <b>학비</b> · 연 £10,950
+    </div>
+    <a class="src" href="https://www.chsonline.org.uk/our-schools/sixth-form-year-12-year-13-study-online/">입학 요건</a>
+    <a class="src" href="https://www.chsonline.org.uk/admissions/admissions-process-at-cambridge-online-school/">절차</a>
+  </div>
+
+  <div class="rowcard">
+    <div class="k">하이그로브 에듀케이션</div>
+    <div class="v">
+      <b>등급</b> · 과목당 45분 입학시험 또는 GCSE 7~9<br>
+      <b>수학</b> · GCSE 7 또는 입학시험<br>
+      <b>영어</b> · EAL은 입학 시 영어시험, 권장 IELTS 6.5 (PTE 58·TOEFL 86)<br>
+      <b>예외</b> · 미달 시 pre-A레벨 과정·개인 튜터링 안내<br>
+      <b>보드</b> · 전 과목 Edexcel IAL<br>
+      <b>AS 분할</b> · 가능 (Y12 AS → Y13 A레벨)<br>
+      <b>원격감독</b> · 가능 — 피어슨 공인 원격감독 센터(자택 응시)<br>
+      <b>학비</b> · 연 £11,750 + 예치 £1,270(반환)
+    </div>
+    <a class="src" href="https://highgroveeducation.com/entrance-requirements/">입학 요건</a>
+    <a class="src" href="https://highgroveeducation.com/exams/">시험</a>
+    <a class="src" href="https://highgroveeducation.com/a-levels/maths/">수학</a>
+  </div>
+
+  <div class="rowcard">
+    <div class="k">NEC</div>
+    <div class="v">
+      <b>등급</b> · 공식 요건 없음<br>
+      <b>수학</b> · Higher Tier GCSE 수학 권장(강제 아님)<br>
+      <b>영어</b> · 비원어민 IELTS 6 권장<br>
+      <b>시험·인터뷰</b> · 없음<br>
+      <b>보드</b> · 국제 A레벨 수학 YMA01·생물·화학·물리 / 경제는 영국 사양 9EC0<br>
+      <b>AS 분할</b> · IAL 유닛 구조(1·6·10월)<br>
+      <b>원격감독</b> · 공개 문구 없음(미확인), 시험 자리 보장<br>
+      <b>학비</b> · 과목당 £730(24개월), 2과목 이상 10% 할인
+    </div>
+    <a class="src" href="https://www.nec.ac.uk/courses/online-a-level-courses/">과정 목록</a>
+    <a class="src" href="https://www.nec.ac.uk/course/international-a-level-maths/">국제 수학</a>
+    <a class="src" href="https://www.nec.ac.uk/admissions-policy/">입학정책</a>
+  </div>
+
+  <p class="note">확인하지 못한 것: 6곳의 2027/28 학비, 미네르바 AS 단독 응시, NEC 원격감독, NEC 경제의 한국 접수 가능 여부, 피어슨 원격감독 한국 제공 여부. 짐작으로 채우지 않았습니다.</p>
+  <a class="backtop" href="#top">목록으로 돌아가기</a>
+</section>
+
+<section id="tutoring">
+  <a class="back" href="#top">← 목록</a>
+  <div class="sectionTitle">개인과외 · 세 가지 길</div>
+
+  <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
+    <div class="k">먼저 알아 둘 것</div>
+    <div class="v">자습형 학교에 과외를 붙이는 조합은 학비를 크게 줄일 수 있습니다. 다만 과외는 <b>출석·숙제를 대신 관리해 주지 않는다</b>는 점이 약점입니다. 아래 금액은 공개된 요금이고, 시나리오의 시급은 <b>가정</b>입니다.</div>
+  </div>
+
+  <div class="sectionTitle">1. 국제학교 전문 1:1 온라인</div>
+  <div class="rowcard">
+    <div class="v">
+      <b>요금</b> · 주 2회 60분 월 480,000원 / 주 2회 90분 월 720,000원<br>
+      <b>할인</b> · 3개월 등록 시 10%<br>
+      <b>특징</b> · Zoom 실시간 1:1, Cambridge·Edexcel 보드별 기출·마킹 스킴 지도, 수업별 리포트<br>
+      <b>시작</b> · 10~15분 무료 테스트 수업<br>
+      <b>확인일</b> · 2026-12-05 (국제학교과외 공개 요금 페이지)
+    </div>
+  </div>
+
+  <div class="sectionTitle">2. 과외 매칭 앱 (김과외)</div>
+  <div class="rowcard">
+    <div class="v">
+      <b>이용료</b> · 학생·학부모 0원 (상담 횟수 제한 없음)<br>
+      <b>보는 법</b> · 선생님 목록·소개서를 <b>로그인 없이</b> 열람, 「시범과외」 필터 있음<br>
+      <b>수업료</b> · 소개서마다 월 최소 수업료 공개(예: 월 35만 원부터, 평균 36만 원대)<br>
+      <b>첫 달 구조</b> · 선생님이 첫 달 교습비의 25%를 앱에 냅니다(학생 부담 없음)<br>
+      <b>결제</b> · 안심결제(에스크로) 선택 가능<br>
+      <b>확인일</b> · 2026-12-05 (앱 공개 페이지·이용약관)
+    </div>
+  </div>
+
+  <div class="sectionTitle">3. 학원 단과반 (YMK글로브)</div>
+  <div class="rowcard">
+    <div class="v">
+      <b>요금</b> · 유닛 단위 30일(4주) 과정 <b>45만~75만 원</b> (실기 유닛 45만, 일반 유닛 55·65·75만)<br>
+      <b>특징</b> · 에덱셀·케임브리지 공식 인증 센터라 <b>그 자리에서 응시</b>까지 됩니다<br>
+      <b>주의</b> · 유닛 하나가 4주라 3과목 18유닛을 다 들으면 금액이 크게 늘어납니다<br>
+      <b>확인일</b> · 2026-12-05 (YMK GLOBE Online 공개 페이지)
+    </div>
+  </div>
+
+  <div class="sectionTitle">2년 총액 시나리오</div>
+  <table>
+    <tr><th>조합</th><th>학교</th><th>과외</th><th>합계</th></tr>
+    <tr><td>하이그로브 단독</td><td>4,022만</td><td>—</td><td><b>4,022만</b></td></tr>
+    <tr><td>월지 홀 + 3과목 과외</td><td>845만</td><td>2,304만</td><td><b>3,149만</b></td></tr>
+    <tr><td>킹스 + 수학만 과외</td><td>2,596만</td><td>768만</td><td><b>3,364만</b></td></tr>
+    <tr><td>NEC 3과목 + 3과목 과외</td><td>337만</td><td>2,304만</td><td><b>2,641만</b></td></tr>
+  </table>
+
+  <div class="rowcard">
+    <div class="k">계산 기준 (가정 포함)</div>
+    <div class="v">
+      · 환율 <b>1£ = 1,711원</b> (2026-12-05 기준, exchangerate-api 고시)<br>
+      · 과외는 <b>시급 4만 원 가정</b> — 주 1회 2시간 = 월 32만 원, 3과목이면 월 96만 원, 2년 2,304만 원<br>
+      · 응시료 3과목 18유닛 약 302만 원은 <b>어느 조합에도 포함하지 않았습니다</b><br>
+      · 학비는 2026/27 공식 요금(2027/28 미공개), 과외비는 2026-12-05 공개 요금<br>
+      · 실제 견적이 아니므로 계약 전에 각 곳에 확인해야 합니다
+    </div>
+  </div>
+
+  <div class="sectionTitle">후보 고르는 체크리스트</div>
+  <ul class="clean">
+    <li>Edexcel IAL 실러버스·Mark Scheme로 가르치는지 (Cambridge용 자료로 가르치면 헛수고)</li>
+    <li>수학·생물·경제 <b>셋 다</b> 담당 가능한지, 과목마다 선생님이 다른지</li>
+    <li>한국 시간 저녁·주말 수업이 가능한지(영국·동남아 거주 선생님이 많음)</li>
+    <li>시범 수업을 무료로 주는지, 유료면 얼마인지</li>
+    <li>수업 리포트·과제 점검을 문서로 남겨 주는지</li>
+    <li>중도 해지·환불 조건(남은 회차 환불 여부)</li>
+    <li>매칭 앱은 첫 달 교습비 25%를 선생님이 부담 → 시급에 반영되는지</li>
+    <li>3개월 이상 선입금 요구는 피하고, 요구하면 환불 조항을 서면으로 받을 것</li>
+    <li>시험 접수·센터 알선까지 해 주는지(응시는 별도 비용)</li>
+  </ul>
+
+  <p class="note">공개 저장소라 이 화면에는 특정 선생님의 이름·연락처를 넣지 않았습니다. 후보를 좁힌 뒤 상담은 직접 하셔야 합니다.</p>
+  <a class="backtop" href="#top">목록으로 돌아가기</a>
+</section>
+
 <section class="detail" id="s-highgrove">
   <a class="back" href="#top">← 목록</a>
   <h2>하이그로브 에듀케이션</h2>
   <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
-    <div class="v" style="font-weight:800">2년 약 4,120만 원</div></div>
-  <div class="rowcard"><div class="k">학비</div><div class="v">연 £11,750(약 2,060만 원), 10개월 분납 가능. 예치금 £1,270은 반환됩니다.</div></div>
+    <div class="v" style="font-weight:800">2년 약 4,022만 원</div></div>
+  <div class="rowcard"><div class="k">학비</div><div class="v">연 £11,750(약 2,011만 원), 10개월 분납 가능. 예치금 £1,270은 반환됩니다.</div></div>
   <div class="rowcard"><div class="k">수업·시간표</div><div class="v">과목당 주 2회 45분 라이브 + 자습 5회(플립러닝). 오전반·오후반 선택.</div></div>
-  <div class="rowcard"><div class="k">시험</div><div class="v">전 과목 Edexcel International A Level. 1·6·10월 시리즈, 유닛 단위 재시험.</div></div>
-  <div class="rowcard"><div class="k">응시 장소</div><div class="v">피어슨 재택 원격감독을 지원하고 시험 센터도 알선합니다.</div></div>
+  <div class="rowcard"><div class="k">시험</div><div class="v">전 과목 Edexcel International A Level. 1·6·10월 시리즈, 유닛 단위 재시험. AS를 Y12에 나눠 봅니다.</div></div>
+  <div class="rowcard"><div class="k">응시 장소</div><div class="v">피어슨 공인 시험센터이자 원격감독 승인 센터 — 자택 응시가 가능하고, 센터 물색·등록도 학교가 대행합니다.</div></div>
   <div class="rowcard"><div class="k">위치</div><div class="v">영국. 구 해로우 스쿨 온라인이 2024년 재출범한 학교.</div></div>
-  <div class="rowcard"><div class="k">입학 조건</div><div class="v">IELTS 6.5 요구.</div></div>
+  <div class="rowcard"><div class="k">입학 조건</div><div class="v">과목당 45분 입학시험 또는 GCSE 7~9. 영어가 모국어가 아니면 영어시험, 권장 IELTS 6.5.</div></div>
   <div class="rowcard"><div class="k">성적</div><div class="v">2024년 A* 50%, A*~B 88%.</div></div>
   <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>전 과목 IAL 통일로 원격감독 길이 열려 있음</li><li>확인된 후보 중 성적이 가장 좋음</li></ul></div>
-  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>2년 4,100만 원대로 학비 부담이 가장 큼</li><li>입학에 IELTS 6.5 요구</li></ul></div>
+  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>2년 4,000만 원대로 학비 부담이 가장 큼</li><li>입학시험과 IELTS 6.5가 관문</li></ul></div>
   <a class="back" href="#top">← 목록</a>
 </section>
 
@@ -257,16 +471,16 @@
   <a class="back" href="#top">← 목록</a>
   <h2>킹스 인터하이</h2>
   <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
-    <div class="v" style="font-weight:800">연 약 1,331만 원</div></div>
-  <div class="rowcard"><div class="k">학비</div><div class="v">연 £7,585 + 등록 £100. 해외 거주자도 10개월 분납 가능(예치금 £1,000 반환).</div></div>
+    <div class="v" style="font-weight:800">연 약 1,298만 원</div></div>
+  <div class="rowcard"><div class="k">학비</div><div class="v">연 £7,585 + 등록 £100. 해외 거주자는 예치금 £1,000, 월납 불가.</div></div>
   <div class="rowcard"><div class="k">수업·시간표</div><div class="v">과목당 주 3회 40분, 3과목 합쳐 주 6시간. GMT+7 시간표를 고르면 한국 10:30~19:30.</div></div>
-  <div class="rowcard"><div class="k">시험</div><div class="v">수학·경제는 Cambridge, 생물만 Edexcel IAL. 보드가 섞여 있습니다.</div></div>
-  <div class="rowcard"><div class="k">응시 장소</div><div class="v">영국 자체 센터(아버가베니)와 런던 제휴 센터, 또는 사립 응시자로 각자 센터.</div></div>
+  <div class="rowcard"><div class="k">시험</div><div class="v">국제 학생은 세 과목 모두 Edexcel International A Level — 수학 XMA01, 경제 XEC11, 생물 YBI11. 1·6·10월 모듈 시험.</div></div>
+  <div class="rowcard"><div class="k">응시 장소</div><div class="v">영국 자체 센터(아버가베니), 지역 센터, 또는 피어슨 원격감독으로 자택 응시.</div></div>
   <div class="rowcard"><div class="k">위치</div><div class="v">영국. 온라인.</div></div>
   <div class="rowcard"><div class="k">입학 조건</div><div class="v">공식 커트라인 없음(4과목·심화수학 선택 시 7등급 권장).</div></div>
   <div class="rowcard"><div class="k">유의</div><div class="v">트러스트파일러 4.2(994건). 사무국 응답 지연·환불 분쟁 반복.</div></div>
-  <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>교사가 진행하는 실시간 수업이 있음</li><li>동남아 시간대 시간표로 한국 낮 수업 가능</li></ul></div>
-  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>3과목 라이브가 주 6시간뿐</li><li>보드가 섞여 시험 준비가 나뉨</li><li>행정 응답 지연 후기</li></ul></div>
+  <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>교사가 진행하는 실시간 수업이 있음</li><li>동남아 시간대 시간표로 한국 낮 수업 가능</li><li>세 과목이 같은 보드라 시험 준비가 한 방향</li></ul></div>
+  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>3과목 라이브가 주 6시간뿐</li><li>원격감독 한국 제공은 아직 확정 안 됨</li><li>행정 응답 지연 후기</li></ul></div>
   <a class="back" href="#top">← 목록</a>
 </section>
 
@@ -274,16 +488,16 @@
   <a class="back" href="#top">← 목록</a>
   <h2>월지 홀 옥스퍼드</h2>
   <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
-    <div class="v" style="font-weight:800">2년 약 813만 원</div></div>
-  <div class="rowcard"><div class="k">학비</div><div class="v">3과목 2년 £4,635(약 813만 원). 25% 선납 + 6회 분납.</div></div>
+    <div class="v" style="font-weight:800">2년 약 845만 원</div></div>
+  <div class="rowcard"><div class="k">학비</div><div class="v">3과목 2년 £4,935(약 845만 원, 과목당 £1,645). 등록비 £95 별도, 25% 선납 + 6회 분납.</div></div>
   <div class="rowcard"><div class="k">수업·시간표</div><div class="v">라이브 수업 없음. 1:1 튜터 첨삭과 담당 매니저 월별 점검. 시간대 제약 없음.</div></div>
-  <div class="rowcard"><div class="k">시험</div><div class="v">CAIE 중심, 생물은 Edexcel IAL. 사립 응시자로 센터 접수.</div></div>
-  <div class="rowcard"><div class="k">응시 장소</div><div class="v">Pearson 가상센터 인증으로 일부 과목 원격감독을 안내.</div></div>
+  <div class="rowcard"><div class="k">시험</div><div class="v">수학·경제는 Cambridge(9709·9708), 생물은 Edexcel IAL. 사립 응시자로 센터 접수.</div></div>
+  <div class="rowcard"><div class="k">응시 장소</div><div class="v">생물(IAL 과학)은 자택 원격감독 가능. 수학·경제는 시험센터에서 응시해야 합니다.</div></div>
   <div class="rowcard"><div class="k">위치</div><div class="v">영국 옥스퍼드. 온라인.</div></div>
-  <div class="rowcard"><div class="k">입학 조건</div><div class="v">단과형이라 성적 커트라인 없음.</div></div>
+  <div class="rowcard"><div class="k">입학 조건</div><div class="v">영어·수학 4 이상이 공통, 과목별로 더 요구 — 수학 7(A), 생물은 생물 6 + 수학 6.</div></div>
   <div class="rowcard"><div class="k">성적</div><div class="v">A*~C 67%. Ofsted·ISI 검사 없음.</div></div>
   <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>가장 저렴한 정규 등록형</li><li>추천율 98%, 대입 상담관 상시</li><li>시간대 부담 없음</li></ul></div>
-  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>라이브 수업이 없어 자기관리가 필요</li><li>성적이 후보 중 가장 낮음</li></ul></div>
+  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>라이브 수업이 없어 자기관리가 필요</li><li>수학 7등급·영어 4등급 요건이 실제로 걸림</li></ul></div>
   <a class="back" href="#top">← 목록</a>
 </section>
 
@@ -291,16 +505,16 @@
   <a class="back" href="#top">← 목록</a>
   <h2>미네르바 버추얼 아카데미</h2>
   <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
-    <div class="v" style="font-weight:800">연 약 1,640만 원</div></div>
-  <div class="rowcard"><div class="k">학비</div><div class="v">연 £8,830 + VAT = £9,365(약 1,640만 원). 해외 거주자는 1년치 일시납만.</div></div>
+    <div class="v" style="font-weight:800">연 약 1,603만 원</div></div>
+  <div class="rowcard"><div class="k">학비</div><div class="v">연 £8,830 + VAT = £9,365(약 1,603만 원). 해외 거주자는 1년치 일시납만.</div></div>
   <div class="rowcard"><div class="k">수업·시간표</div><div class="v">자습 60% + 실시간 40%. 하루 2~3과목, 반 22명 이하, 주 1회 1:1 멘토. 영국 시간 고정.</div></div>
-  <div class="rowcard"><div class="k">시험</div><div class="v">Edexcel·CAIE·OCR IAL. 예상성적과 UCAS 추천서 발급.</div></div>
-  <div class="rowcard"><div class="k">응시 장소</div><div class="v">세 과목 모두 원격감독 응시가 가능하다고 답변(피어슨 본사 답변과 엇갈림).</div></div>
+  <div class="rowcard"><div class="k">시험</div><div class="v">세 과목 모두 Edexcel IAL(YMA01·YBI11·YEC11). 예상성적과 UCAS 추천서 발급.</div></div>
+  <div class="rowcard"><div class="k">응시 장소</div><div class="v">한국 거주 학생은 피어슨 원격감독을 쓸 수 없다고 학교가 정정(2026-11-20). 센터 응시만 가능.</div></div>
   <div class="rowcard"><div class="k">위치</div><div class="v">영국. 온라인.</div></div>
-  <div class="rowcard"><div class="k">입학 조건</div><div class="v">IGCSE 5과목 5등급 이상(영어·수학 통과), 선택과목 6등급, 수학 7등급.</div></div>
+  <div class="rowcard"><div class="k">입학 조건</div><div class="v">IGCSE 5과목 5등급 이상(영어·수학 통과), 응시 과목 6등급, 수학·물리는 7등급. 6등급 미만은 개별 검토.</div></div>
   <div class="rowcard"><div class="k">성적</div><div class="v">2024-06 Ofsted 통과. 후기는 28건뿐.</div></div>
-  <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>원격감독 가능하다고 답한 유일한 곳</li><li>예상성적·추천서 제공</li></ul></div>
-  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>영국 시간 고정이라 한국은 늦은 밤</li><li>해외는 일시납만 가능</li></ul></div>
+  <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>요건 미달도 개별 검토를 열어 둠</li><li>예상성적·추천서 제공</li></ul></div>
+  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>영국 시간 고정이라 한국은 늦은 밤</li><li>해외는 일시납만 가능</li><li>원격감독은 한국에서 불가</li></ul></div>
   <a class="back" href="#top">← 목록</a>
 </section>
 
@@ -308,13 +522,13 @@
   <a class="back" href="#top">← 목록</a>
   <h2>캠브리지 홈스쿨 온라인</h2>
   <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
-    <div class="v" style="font-weight:800">연 약 1,922만 원</div></div>
-  <div class="rowcard"><div class="k">학비</div><div class="v">연 £10,950(약 1,922만 원), 일시납만.</div></div>
+    <div class="v" style="font-weight:800">연 약 1,874만 원</div></div>
+  <div class="rowcard"><div class="k">학비</div><div class="v">연 £10,950(약 1,874만 원), 일시납만. 등록비 £200 별도.</div></div>
   <div class="rowcard"><div class="k">수업·시간표</div><div class="v">라이브 수업이 영국 9~16시 고정 → 한국 밤 6시~새벽 1시. 수업 중 카메라 필수.</div></div>
   <div class="rowcard"><div class="k">시험</div><div class="v">CAIE만. AS를 나눠 가르치지 않아 2년 뒤 5·6월에 한 번에 응시.</div></div>
   <div class="rowcard"><div class="k">응시 장소</div><div class="v">과학 실기는 센터 실험실이 필요해 국내 응시가 막힙니다. 시험 센터는 가정이 직접 확보·부담.</div></div>
   <div class="rowcard"><div class="k">위치</div><div class="v">영국. 온라인.</div></div>
-  <div class="rowcard"><div class="k">입학 조건</div><div class="v">과목별 IGCSE 7등급(A) 이상.</div></div>
+  <div class="rowcard"><div class="k">입학 조건</div><div class="v">과목별 IGCSE 7등급(A) 이상. 자기소개서·성적표·온라인 인터뷰.</div></div>
   <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>UCAS 등록, 예상성적·보고서 제공</li><li>체계적인 영국식 정규 과정</li></ul></div>
   <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>1월 시리즈가 없어 시험 기회가 적음</li><li>과학 실기 때문에 해외 응시 부담</li><li>한국 시간과 정면 충돌</li></ul></div>
   <a class="back" href="#top">← 목록</a>
@@ -324,19 +538,19 @@
   <a class="back" href="#top">← 목록</a>
   <h2>NEC</h2>
   <div class="rowcard" style="background:var(--accent-soft);border-color:transparent">
-    <div class="v" style="font-weight:800">2년 약 386만 원</div></div>
-  <div class="rowcard"><div class="k">학비</div><div class="v">과목당 £730(24개월 과정 전체). 3과목이면 10% 할인되어 약 347만 원.</div></div>
+    <div class="v" style="font-weight:800">2년 약 337만 원</div></div>
+  <div class="rowcard"><div class="k">학비</div><div class="v">과목당 £730(24개월 과정 전체). 3과목이면 10% 할인되어 약 337만 원.</div></div>
   <div class="rowcard"><div class="k">수업·시간표</div><div class="v">자습 중심 + 1:1 튜터. 코어프랙티컬 18개 자료 제공.</div></div>
-  <div class="rowcard"><div class="k">시험</div><div class="v">Edexcel IAL. 개설은 수학·물리·화학·생물 4과목.</div></div>
-  <div class="rowcard"><div class="k">응시 장소</div><div class="v">사립 응시자로 국내 센터(YMK·KII·edm) 접수.</div></div>
+  <div class="rowcard"><div class="k">시험</div><div class="v">국제 A레벨(IAL)은 수학·생물·화학·물리 4과목. 경제는 영국 사양(9EC0)이라 IAL이 아닙니다.</div></div>
+  <div class="rowcard"><div class="k">응시 장소</div><div class="v">사립 응시자로 국내 센터(YMK·KII·edm) 접수. NEC는 "시험 자리 보장"을 내걸고 있습니다.</div></div>
   <div class="rowcard"><div class="k">위치</div><div class="v">영국. 온라인.</div></div>
-  <div class="rowcard"><div class="k">입학 조건</div><div class="v">단과형이라 커트라인 없음.</div></div>
-  <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>2년 386만 원으로 가장 저렴</li><li>과목 단위로 골라 살 수 있음</li></ul></div>
-  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>예상성적·학교 추천서가 약함</li><li>라이브 수업이 없어 혼자 해야 함</li></ul></div>
+  <div class="rowcard"><div class="k">입학 조건</div><div class="v">공식 커트라인 없음. 비원어민은 IELTS 6 권장.</div></div>
+  <div class="rowcard"><div class="k">좋은 점</div><ul class="clean"><li>2년 337만 원으로 가장 저렴</li><li>과목 단위로 골라 살 수 있음</li></ul></div>
+  <div class="rowcard"><div class="k">아쉬운 점</div><ul class="clean"><li>예상성적·학교 추천서가 약함</li><li>라이브 수업이 없어 혼자 해야 함</li><li>경제를 IAL로 맞출 수 없음</li></ul></div>
   <a class="back" href="#top">← 목록</a>
 </section>
 
-<p class="foot">학비는 2026/27 공식 요금, 1£≈1,750원 환산. 응시료는 별도. 2026-11-20 조사 기준이며 일부는 회신 대기 중입니다.</p>
+<p class="foot">학비는 2026/27 공식 요금, 1£≈1,711원(2026-12-05 기준) 환산. 응시료는 별도. 2026-12-05 공식 페이지 확인이며 2027/28 요금표는 아직 공개되지 않았습니다.</p>
 
 </main>
 </body>
